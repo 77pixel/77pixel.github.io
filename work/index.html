@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Work – Piotr Furmański</title>
+  <meta name="description" content="Selected client work by Piotr Furmański: a high-availability trading backend, an LLM assistant for a medical centre, ECG integration in clinics, edge computer vision, GIS and medical imaging.">
+  <meta property="og:title" content="Selected work – Piotr Furmański">
+  <meta property="og:description" content="Systems built and deployed with the people who use them: clinics, a medical R&amp;D company, a road contractor and a trading platform.">
+  <meta property="og:image" content="https://77pixel.github.io/assets/img/og-home.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="627">
+  <meta property="og:type" content="article">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/style.css">
+</head>
+<body>
+  <a class="skip" href="#content">Skip to content</a>
+
+  <header class="site-head">
+    <a class="home" href="/">Piotr Furmański</a>
+    <nav aria-label="Main">
+      <a href="/work/" aria-current="page">Work</a>
+      <a href="/hoodini/">Hoodini</a>
+      <a href="/electronics/">Electronics 2007–2010</a>
+      <a href="/#contact">Contact</a>
+    </nav>
+  </header>
+
+  <main id="content">
+    <header class="wrap page-head">
+      <h1>Work</h1>
+      <p class="lede">Systems I built and deployed with the people who use them. Each one started with a real problem, not a specification.</p>
+    </header>
+
+    <article class="wrap case" id="trading">
+      <div class="case-head">
+        <div class="when">2024–2026</div>
+        <div class="body">
+          <h2>Trading platform backend</h2>
+          <p class="client">BlockWise, Warsaw. Senior Python developer</p>
+          <p>A platform for trading more than 100 digital assets. I designed the system architecture and built the whole backend.</p>
+          <ol class="flow" aria-label="How an order flows through the platform">
+            <li><b>Clients</b>Orders through the API</li>
+            <li><b>FastAPI services</b>Validation, custody, payments, KYC</li>
+            <li class="hot"><b>12‑second batches</b>Orders netted and settled together</li>
+            <li><b>PostgreSQL cluster</b>5 nodes, automatic failover</li>
+          </ol>
+          <h3>What I built</h3>
+          <ul>
+            <li>Microservices in FastAPI on PostgreSQL, with integrations for custody, payments and identity checks.</li>
+            <li>Asynchronous settlement: transactions buffered in 12‑second cycles, settled as net batches, and allocated back to each client at the actual execution price.</li>
+            <li>A 5‑node PostgreSQL cluster behind Pgpool‑II with watchdog and PgBouncer, recovering failed nodes automatically. Load-tested at about 100,000 concurrent connections.</li>
+            <li>Monitoring moved from Elasticsearch and Kibana to Grafana reading directly from PostgreSQL.</li>
+            <li>A layer between AI coding agents and LLM providers that compresses the context, cutting token use by 10–15% without losing quality.</li>
+          </ul>
+          <p class="stack">Python, FastAPI, PostgreSQL, Pgpool‑II, PgBouncer, Grafana, LLM APIs</p>
+        </div>
+      </div>
+    </article>
+
+    <article class="wrap case" id="llm-assistant">
+      <div class="case-head">
+        <div class="when">2023</div>
+        <div class="body">
+          <h2>LLM reporting assistant for a medical centre</h2>
+          <p class="client">Medical centre, Warsaw. Through JetSoft, my own company</p>
+          <p>Staff wanted answers from the clinic database without writing SQL. Patient data could not leave the clinic.</p>
+          <ol class="flow" aria-label="How a question becomes an answer">
+            <li><b>Question</b>Asked in plain language</li>
+            <li class="hot"><b>LLM</b>Writes SQL from masked table names only</li>
+            <li><b>Clinic database</b>Query runs inside the clinic</li>
+            <li><b>Answer</b>Shown to the staff member</li>
+          </ol>
+          <h3>What I built</h3>
+          <ul>
+            <li>An assistant that turns staff questions into SQL queries.</li>
+            <li>Privacy by design: the model saw only masked names of tables and columns, never the data. Queries ran locally, and patient data never left the building.</li>
+          </ul>
+          <p class="stack">Python, LLM API, SQL</p>
+        </div>
+      </div>
+    </article>
+
+    <article class="wrap case" id="ecg">
+      <div class="case-head">
+        <div class="when">2022–2023</div>
+        <div class="body">
+          <h2>ECG recordings straight into patient records</h2>
+          <p class="client">MAVIT clinics, Warsaw and Katowice. Through JetSoft</p>
+          <p>Staff recorded ECGs, but the results did not reach the patient’s record on their own. I connected the devices to the record system.</p>
+          <ol class="flow" aria-label="Path of an ECG recording">
+            <li><b>ECG device</b>Sends each recording over the clinic network</li>
+            <li><b>Server</b>Matches it to the patient by national ID</li>
+            <li><b>Patient record</b>Recording saved automatically</li>
+            <li class="hot"><b>AlertBox</b>Light next to the device confirms it</li>
+          </ol>
+          <h3>AlertBox</h3>
+          <p>After the integration went live I noticed staff were never sure whether a recording had been saved. So I built a small network beacon for each ECG device, with an ESP8266, LEDs and a buzzer. The server calls it after every recording: green means saved, and specific signals mean no open session or no patient found. It has a web panel, a Wi‑Fi fallback, mDNS discovery and over-the-air updates.</p>
+          <p class="stack">Electronic health record integration, ESP8266, HTTP, mDNS, OTA</p>
+        </div>
+      </div>
+    </article>
+
+    <article class="wrap case" id="computer-vision">
+      <div class="case-head">
+        <div class="when">2022–2023</div>
+        <div class="body">
+          <h2>Computer vision inside a treatment device</h2>
+          <p class="client">Depilacja.pl, Warsaw. Machine learning engineer</p>
+          <p>An EU-funded R&amp;D project, OptimTreatment: classify skin and hair from images taken by a custom imaging device, and use the result to set treatment parameters.</p>
+          <ol class="flow" aria-label="From device images to a model in the device">
+            <li><b>Device images</b>Raw captures from the imaging device</li>
+            <li><b>Data pipeline</b>Normalised, labelled training sets</li>
+            <li><b>Training</b>AWS SageMaker, PyTorch</li>
+            <li class="hot"><b>Inference</b>NVIDIA Jetson inside the device</li>
+          </ol>
+          <h3>What I built</h3>
+          <ul>
+            <li>The pipeline from raw device images, stored as DICOM series, to labelled training sets.</li>
+            <li>Comparison of model architectures, including YOLO and ResNet‑50, in PyTorch.</li>
+            <li>Training on AWS SageMaker and inference on an NVIDIA Jetson in the device, connected to AWS.</li>
+          </ul>
+          <p class="stack">Python, PyTorch, YOLO, ResNet, DICOM, AWS SageMaker, NVIDIA Jetson</p>
+        </div>
+      </div>
+    </article>
+
+    <article class="wrap case" id="road">
+      <div class="case-head">
+        <div class="when">2022</div>
+        <div class="body">
+          <h2>From field measurement to invoice</h2>
+          <p class="client">Road construction contractor. Through JetSoft</p>
+          <p>One path from what was measured on the road to the invoice, across the systems the contractor already used.</p>
+          <ol class="flow" aria-label="From the road to the invoice">
+            <li><b>Field</b>GPS measurements of the work done</li>
+            <li><b>GIS</b>Drawings converted from DXF to GeoJSON</li>
+            <li><b>Quantities</b>Matched with vehicles and fuel cards</li>
+            <li class="hot"><b>Accounting</b>Invoices in the existing system</li>
+          </ol>
+          <h3>What I built</h3>
+          <ul>
+            <li>The full backend, including conversion between coordinate systems.</li>
+            <li>Integrations with the company’s accounting system on MS SQL, vehicle telematics and fuel cards.</li>
+          </ul>
+          <p class="stack">GPS, GIS (DXF, GeoJSON), MS SQL, telematics</p>
+        </div>
+      </div>
+    </article>
+
+    <article class="wrap case" id="imaging">
+      <div class="case-head">
+        <div class="when">2019–2021</div>
+        <div class="body">
+          <h2>Medical imaging and devices in a clinic</h2>
+          <p class="client">MAVIT Medical Centre, Warsaw. Software engineer</p>
+          <ul>
+            <li>Brought imaging results from Zeiss devices, delivered as DICOM files with vendor-specific data, into the clinic’s systems.</li>
+            <li>A retinal screening system with image analysis and anomaly detection in OpenCV. Doctors’ assessments became the first labelled datasets.</li>
+            <li>Connected older medical devices to databases over RS‑232, with Raspberry Pi boards as Wi‑Fi bridges.</li>
+            <li>Digitised about 70% of handwritten medical records and built a reporting system for management.</li>
+          </ul>
+          <p class="stack">Python, DICOM, OpenCV, SQL, Raspberry Pi, RS‑232</p>
+        </div>
+      </div>
+    </article>
+
+    <article class="wrap case" id="fda">
+      <div class="case-head">
+        <div class="when">2015–2018</div>
+        <div class="body">
+          <h2>Deploying FDA-cleared imaging software</h2>
+          <p class="client">Orthosoft, Warsaw. Software developer and implementation specialist</p>
+          <p>I was the only specialist in Poland implementing and supporting Dolphin Imaging, a Class II medical product cleared by the FDA under 510(k). I trained at the vendor’s European headquarters in Italy.</p>
+          <ul>
+            <li>Deployments in clinics from start to finish: installation, connection to imaging devices and training for the staff.</li>
+            <li>Web applications for medical records and practice management.</li>
+          </ul>
+          <p class="stack">Dolphin Imaging, PHP, MySQL, JavaScript</p>
+        </div>
+      </div>
+    </article>
+  </main>
+
+  <footer class="site-foot">
+    <p>© 2026 Piotr Furmański. <a href="/">Back to the home page</a></p>
+  </footer>
+</body>
+</html>
