@@ -40,18 +40,18 @@
           <h2>Trading platform backend</h2>
           <p class="client">BlockWise, Warsaw. Senior Python developer</p>
           <p>A platform for trading more than 100 digital assets. I designed the system architecture and built the whole backend.</p>
-          <ol class="flow" aria-label="How an order flows through the platform">
-            <li><b>Clients</b>Orders through the API</li>
-            <li><b>FastAPI services</b>Validation, custody, payments, KYC</li>
-            <li class="hot"><b>12‑second batches</b>Orders netted and settled together</li>
-            <li><b>PostgreSQL cluster</b>5 nodes, automatic failover</li>
+          <ol class="flow" aria-label="Main parts of the backend">
+            <li><b>API</b>FastAPI microservices</li>
+            <li><b>Integrations</b>Custody, payments, identity checks</li>
+            <li class="hot"><b>Database</b>High-availability PostgreSQL cluster</li>
+            <li><b>Monitoring</b>Grafana dashboards</li>
           </ol>
           <h3>What I built</h3>
           <ul>
-            <li>Microservices in FastAPI on PostgreSQL, with integrations for custody, payments and identity checks.</li>
-            <li>Asynchronous settlement.</li>
-            <li>A 5‑node PostgreSQL cluster behind Pgpool‑II with watchdog and PgBouncer, recovering failed nodes automatically. Load-tested at about 100,000 concurrent connections.</li>
-            <li>Monitoring moved from Elasticsearch and Kibana to Grafana reading directly from PostgreSQL.</li>
+            <li>The backend as microservices in FastAPI on PostgreSQL, with integrations for custody, payments and identity checks.</li>
+            <li>Asynchronous processing of transactions, designed for heavy load.</li>
+            <li>A PostgreSQL cluster with automatic failover and recovery of failed nodes.</li>
+            <li>Monitoring moved from Elasticsearch and Kibana to Grafana.</li>
             <li>A layer between AI coding agents and LLM providers that compresses the context, cutting token use by 10–15% without losing quality.</li>
           </ul>
           <p class="stack">Python, FastAPI, PostgreSQL, Pgpool‑II, PgBouncer, Grafana, LLM APIs</p>
