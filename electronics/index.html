@@ -215,13 +215,19 @@
 
         <li>
           <time datetime="2010-02">2009–2010</time>
-          <div class="text">
+          <div>
+            <div class="text">
             <h2>A web server on an 8‑bit microcontroller</h2>
             <p>An ATmega128 with an RTL8019AS Ethernet chip and an SD card, on a board I designed in three versions in four days. Starting from published BASCOM code for the RTL8019, I rewrote ARP and ICMP (ping in about 2 ms) and added a login form, pages served from the SD card, NTP time and temperature charts drawn as BMP images on the chip itself. Every page had to fit in a single 1500‑byte network packet, so larger pages were assembled from small frames.</p>
             <p>In the same months: Bluetooth with a BTM222 module and a Java ME app on a phone, RFM12B radio links, and in November 2009 my first program in C. In spring 2010 the weather station was rewritten in C.</p>
           
               <p class="code"><a href="https://github.com/77pixel/avr-projects-2007-2010/tree/main/09-web-server-2010">Server code, boards and SD card</a> · <a href="https://github.com/77pixel/avr-projects-2007-2010/tree/main/06-rfm12-radio-2009">Radio</a> · <a href="https://github.com/77pixel/avr-projects-2007-2010/tree/main/07-bluetooth-btm222-2009">Bluetooth</a> · <a href="https://github.com/77pixel/avr-projects-2007-2010/tree/main/11-c-and-assembly-s65-2009-2010">C and assembly</a></p>
             </div>
+            <div class="gallery">
+              <figure class="tall"><img src="/assets/img/electronics/server_top.jpg" alt="Home-made board with an AVT1443 Ethernet module carrying the RTL8019AS chip and an RJ45 socket." width="828" height="1100" loading="lazy"><figcaption>Top: the RTL8019AS Ethernet module plugged into my board.</figcaption></figure>
+              <figure class="tall"><img src="/assets/img/electronics/server_bottom.jpg" alt="Underside of the home-etched board with an ATmega128 in a TQFP-64 package, an SD card socket and hand-soldered wires." width="900" height="1100" loading="lazy"><figcaption>Underneath: the ATmega128, the SD card socket and a few wires added by hand.</figcaption></figure>
+            </div>
+          </div>
         </li>
       </ol>
     </div>
