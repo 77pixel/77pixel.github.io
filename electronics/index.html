@@ -236,18 +236,35 @@
             <div class="text">
             <h2>A web server on an 8‑bit microcontroller</h2>
             <p>An ATmega128 with an RTL8019AS Ethernet chip and an SD card, on a board I designed in three versions in four days. Starting from published BASCOM code for the RTL8019, I rewrote ARP and ICMP (ping in about 2 ms) and added a login form, pages served from the SD card, NTP time and temperature charts drawn as BMP images on the chip itself. Every page had to fit in a single 1500‑byte network packet, so larger pages were assembled from small frames.</p>
-            <p>In the same months: Bluetooth with a BTM222 module and a Java ME app on a phone, RFM12B radio links, and in November 2009 my first program in C. In spring 2010 the weather station was rewritten in C.</p>
+            <p>The first version, “Ethernet I/O SERVER rev. 1”, ran on an ATmega32 in 2009, with the same RTL8019AS module on top and every port labelled on the header.</p>
+              <p>In the same months: Bluetooth with a BTM222 module and a Java ME app on a phone, RFM12B radio links, and in November 2009 my first program in C. In spring 2010 the weather station was rewritten in C.</p>
           
               <p class="code"><a href="https://github.com/77pixel/avr-projects-2007-2010/tree/main/09-web-server-2010">Server code, boards and SD card</a> · <a href="https://github.com/77pixel/avr-projects-2007-2010/tree/main/06-rfm12-radio-2009">Radio</a> · <a href="https://github.com/77pixel/avr-projects-2007-2010/tree/main/07-bluetooth-btm222-2009">Bluetooth</a> · <a href="https://github.com/77pixel/avr-projects-2007-2010/tree/main/11-c-and-assembly-s65-2009-2010">C and assembly</a></p>
             </div>
             <div class="gallery">
               <figure class="tall"><img src="/assets/img/electronics/server_top.jpg" alt="Home-made board with an AVT1443 Ethernet module carrying the RTL8019AS chip and an RJ45 socket." width="828" height="1100" loading="lazy"><figcaption>Top: the RTL8019AS Ethernet module plugged into my board.</figcaption></figure>
               <figure class="tall"><img src="/assets/img/electronics/server_bottom.jpg" alt="Underside of the home-etched board with an ATmega128 in a TQFP-64 package, an SD card socket and hand-soldered wires." width="900" height="1100" loading="lazy"><figcaption>Underneath: the ATmega128, the SD card socket and a few wires added by hand.</figcaption></figure>
+              <figure class="tall"><img src="/assets/img/electronics/server_rev1_top.jpg" alt="First server board: the RTL8019AS module on a home-etched board with a labelled pin header." width="811" height="1100" loading="lazy"><figcaption>Rev. 1 for the ATmega32, 2009: the Ethernet module and a labelled header.</figcaption></figure>
+              <figure class="tall"><img src="/assets/img/electronics/server_rev1_bottom.jpg" alt="Underside of the first server board with the ATmega32 and the etched label Ethernet I/O SERVER rev.1 @pf." width="949" height="1100" loading="lazy"><figcaption>Underneath, signed in copper: “Ethernet I/O SERVER rev.1 @pf”.</figcaption></figure>
             </div>
           </div>
         </li>
 
 
+
+        <li>
+          <time datetime="2010-03">Mar 2010</time>
+          <div>
+            <div class="text">
+              <h2>Charging and balancing Li‑ion cells</h2>
+              <p>A three-cell balancer for Li‑ion packs, designed in EAGLE in March 2010 after a discussion on a Polish flashlight forum. When a cell reaches its voltage, a transistor sends the extra current through a 5 W resistor and the LED for that cell lights up. Each channel is set with its own trimmer.</p>
+            </div>
+            <div class="gallery">
+              <figure><img src="/assets/img/electronics/liion_top.jpg" alt="Three-channel board with red LEDs, 5 W ceramic resistors, trimmers and transistors." width="1000" height="967" loading="lazy"><figcaption>Three channels, one LED and one 5 W resistor each.</figcaption></figure>
+              <figure><img src="/assets/img/electronics/liion_bottom.jpg" alt="Underside of the balancer board with etched copper traces." width="1000" height="934" loading="lazy"><figcaption>The etched side.</figcaption></figure>
+            </div>
+          </div>
+        </li>
 
         <li>
           <time datetime="2010">2010</time>
