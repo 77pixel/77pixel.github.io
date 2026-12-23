@@ -29,7 +29,7 @@
     <header class="wrap page-head">
       <h1>Electronics, 2007–2010</h1>
       <p class="lede">Evenings and early mornings, from a clock wired on cardboard to a web server running on an 8‑bit chip.</p>
-      <p class="note measure">Every date here comes from the timestamp my phone camera saved with each photo, from file dates in my archives or from my posts on the elektroda.pl forum, where I wrote as pixel7. The languages changed along the way: BASCOM first, AVR assembly from 2008, C from November 2009.</p>
+      <p class="note measure">Every date here comes from the timestamp my phone camera saved with each photo, from file dates in my archives or from my posts on the elektroda.pl forum, where I wrote as pixel7. The languages changed along the way: BASCOM first, AVR assembly from 2008, C from November 2009. The code and board designs are in <a href="https://github.com/77pixel/avr-projects-2007-2010">an archive on GitHub</a>.</p>
     </header>
 
     <div class="wrap">
@@ -54,6 +54,8 @@
             <div class="text">
               <h2>A clock on a piece of cardboard</h2>
               <p>An ATtiny2313, four 14‑segment displays, a real-time clock with a battery, a buzzer and an infrared remote receiver. Underneath, more than thirty coloured wires connected point to point.</p>
+            
+              <p class="code"><a href="https://github.com/77pixel/avr-projects-2007-2010/tree/main/01-cardboard-clock-2007">Code on GitHub</a></p>
             </div>
             <div class="gallery">
               <figure class="tall"><img src="/assets/img/electronics/tek_top.jpg" alt="Clock built on cardboard showing 07:01 on red segment displays." width="825" height="1100" loading="lazy"></figure>
@@ -90,6 +92,8 @@
             <div class="text">
               <h2>A three-channel 230 V dimmer</h2>
               <p>Optotriacs, a transformer, a fuse and zero-crossing detection. An interrupt catches the zero of the mains, a timer counts the delay from a table and fires the triac. Eight months after my first kit: mains voltage, real-time interrupts and galvanic isolation.</p>
+            
+              <p class="code"><a href="https://github.com/77pixel/avr-projects-2007-2010/tree/main/02-dimmer-2007">Code on GitHub</a></p>
             </div>
             <div class="gallery">
               <figure><img src="/assets/img/electronics/dimmer.jpg" alt="Dimmer board with a transformer, capacitors and optotriacs." width="1100" height="825" loading="lazy"></figure>
@@ -103,6 +107,8 @@
             <div class="text">
               <h2>Mini weather station, build 1.0.0</h2>
               <p>A bamboo box with a neatly cut window, a 2×16 LCD, an SHT11 humidity sensor and a pressure sensor. The start screen says “Created by: PF”, with a build number. Photographed at 06:24, before work.</p>
+            
+              <p class="code"><a href="https://github.com/77pixel/avr-projects-2007-2010/tree/main/03-weather-station-2007">Code on GitHub</a></p>
             </div>
             <div class="gallery">
               <figure><img src="/assets/img/electronics/meteo_pf.jpg" alt="Bamboo box with a green LCD reading Created by PF, build 1.0.0." width="1100" height="825" loading="lazy"></figure>
@@ -133,6 +139,8 @@
             <div class="text">
               <h2>The same station, smaller than a lighter</h2>
               <p>A sandwich of two boards of my own under the display, with an ATmega32 in a surface-mount package.</p>
+            
+              <p class="code"><a href="https://github.com/77pixel/avr-projects-2007-2010/tree/main/10-weather-station-v2-2010">Code for version 2</a></p>
             </div>
             <div class="gallery">
               <figure><img src="/assets/img/electronics/lighter.jpg" alt="Tiny weather station showing 06:50 and 24.0 °C next to a lighter for scale." width="1100" height="825" loading="lazy"></figure>
@@ -160,7 +168,9 @@
           <div class="text">
             <h2>Assembly, a programmer and a sonar</h2>
             <p>The S65 backlight rewired from series to parallel so it runs from a single Li‑Po cell at 11 mA instead of 50 mA. A USBasp programmer of my own, the size of a pen drive. An ultrasonic sonar designed in EAGLE in four versions. In December I started a display driver for the S65 written in AVR assembly, later rewritten to use hardware SPI.</p>
-          </div>
+          
+              <p class="code"><a href="https://github.com/77pixel/avr-projects-2007-2010/tree/main/04-s65-assembly-driver-2009">S65 assembly driver</a> · <a href="https://github.com/77pixel/avr-projects-2007-2010/tree/main/12-ultrasonic-sonar-2008-2009">Sonar board and code</a></p>
+            </div>
         </li>
 
         <li>
@@ -169,6 +179,8 @@
             <div class="text">
               <h2>An LED matrix clock that still keeps time</h2>
               <p>An ATmega32 driving LED matrices through 74HC595 shift registers. It has been running ever since, more than seventeen years now.</p>
+            
+              <p class="code"><a href="https://github.com/77pixel/avr-projects-2007-2010/tree/main/08-led-matrix-clock-2009">Code and board on GitHub</a></p>
             </div>
             <div class="gallery">
               <figure class="wide"><img src="/assets/img/electronics/ledpanel.jpg" alt="Long LED matrix panel." width="1100" height="508" loading="lazy"><figcaption>A spare panel from the same batch, kept for repairs.</figcaption></figure>
@@ -182,7 +194,9 @@
             <h2>A web server on an 8‑bit microcontroller</h2>
             <p>An ATmega128 with an RTL8019AS Ethernet chip and an SD card, on a board I designed in three versions in four days. Starting from published BASCOM code for the RTL8019, I rewrote ARP and ICMP (ping in about 2 ms) and added a login form, pages served from the SD card, NTP time and temperature charts drawn as BMP images on the chip itself. Every page had to fit in a single 1500‑byte network packet, so larger pages were assembled from small frames.</p>
             <p>In the same months: Bluetooth with a BTM222 module and a Java ME app on a phone, RFM12B radio links, and in November 2009 my first program in C. In spring 2010 the weather station was rewritten in C.</p>
-          </div>
+          
+              <p class="code"><a href="https://github.com/77pixel/avr-projects-2007-2010/tree/main/09-web-server-2010">Server code, boards and SD card</a> · <a href="https://github.com/77pixel/avr-projects-2007-2010/tree/main/06-rfm12-radio-2009">Radio</a> · <a href="https://github.com/77pixel/avr-projects-2007-2010/tree/main/07-bluetooth-btm222-2009">Bluetooth</a> · <a href="https://github.com/77pixel/avr-projects-2007-2010/tree/main/11-c-and-assembly-s65-2009-2010">C and assembly</a></p>
+            </div>
         </li>
       </ol>
     </div>

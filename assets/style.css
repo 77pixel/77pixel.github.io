@@ -515,3 +515,5 @@ figcaption {
 .worklist span.d { display: block; color: var(--muted); font-size: 1rem; }
 @media (max-width: 680px) { .worklist li { grid-template-columns: 1fr; gap: .1rem; } }
 .work-intro { padding-block: 3rem 3rem; border-top: 1px solid var(--rule); }
+
+.code { font-family: var(--sans); font-size: .95rem; margin-top: .25rem; }
