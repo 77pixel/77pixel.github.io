@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hoodini, a cooking assistant that watches the stove – Piotr Furmański</title>
+  <meta name="description" content="Hoodini is a cooking assistant built from scratch: a small thermal camera under the kitchen hood, everything running on the device, working with an existing stove.">
+  <meta property="og:title" content="Hoodini, a cooking assistant that watches the stove">
+  <meta property="og:description" content="A thermal camera under the hood, a recipe on the screen, and everything running on the device.">
+  <meta property="og:image" content="https://77pixel.github.io/assets/img/hoodini/poster.jpg">
+  <meta property="og:type" content="article">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/style.css">
+</head>
+<body>
+  <a class="skip" href="#content">Skip to content</a>
+
+  <header class="site-head">
+    <a class="home" href="/">Piotr Furmański</a>
+    <nav aria-label="Main">
+      <a href="/hoodini/" aria-current="page">Hoodini</a>
+      <a href="/electronics/">Electronics 2007–2010</a>
+      <a href="/#contact">Contact</a>
+    </nav>
+  </header>
+
+  <main id="content">
+    <header class="wrap page-head">
+      <h1>Hoodini</h1>
+      <p class="lede">A cooking assistant that watches the stove. I designed and built it from scratch: the hardware, the software on the device, the AI and the interface.</p>
+    </header>
+
+    <section class="wrap split">
+      <figure>
+        <video controls playsinline preload="metadata" poster="/assets/img/hoodini/poster.jpg" width="720" height="720">
+          <source src="/assets/video/hoodini.mp4" type="video/mp4">
+        </video>
+        <figcaption>One minute of cooking spaghetti with Hoodini. The video has no sound; captions are part of the picture.</figcaption>
+      </figure>
+      <div>
+        <p>It started with a simple question: what if my kitchen could remind me before the pasta overcooks?</p>
+        <p>Hoodini sits under the kitchen hood. A small thermal camera sees the heat of every burner and every pot, and a screen next to the stove tells you what to do and when. It works with the stove you already have.</p>
+        <ul class="facts">
+          <li>Runs entirely on the device</li>
+          <li>No cloud and no phone app</li>
+          <li>Fits an existing stove, nothing to replace</li>
+          <li>Working prototype, tested on real dinners</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="wrap block" aria-labelledby="run-title">
+      <h2 id="run-title">Spaghetti, step by step</h2>
+      <ol class="steps">
+        <li>
+          <img src="/assets/img/hoodini/1-dish.jpg" alt="Screen with dishes to choose from: pasta, potatoes, rice, sausages, eggs, cutlet, steak and free mode." width="1400" height="1050" loading="lazy">
+          <p>I pick what I’m cooking on burner 1.</p>
+        </li>
+        <li>
+          <img src="/assets/img/hoodini/2-recipe.jpg" alt="Pasta screen: spaghetti selected, cooking time set to 9 minutes." width="1400" height="1050" loading="lazy">
+          <p>Spaghetti, 9 minutes. Hoodini plans the steps.</p>
+        </li>
+        <li>
+          <img src="/assets/img/hoodini/3-boil.jpg" alt="Thermal view of burner 1 heating, with the prompt: boiling already? OK." width="1400" height="1050" loading="lazy">
+          <p>It watches the water and spots the boil.</p>
+        </li>
+        <li>
+          <img src="/assets/img/hoodini/4-pasta.jpg" alt="Spaghetti going into a pot of boiling water." width="1400" height="1400" loading="lazy">
+          <p>It tells me when to add the pasta.</p>
+        </li>
+        <li>
+          <img src="/assets/img/hoodini/5-countdown.jpg" alt="Burner 1 marked as boiling, with the pasta timer counting down." width="1400" height="1050" loading="lazy">
+          <p>It runs the timer while I do something else.</p>
+        </li>
+        <li>
+          <img src="/assets/img/hoodini/6-drain.jpg" alt="Large red alert on the screen: STOP, drain the pasta." width="1400" height="1050" loading="lazy">
+          <p>Time’s up: it calls me to drain.</p>
+        </li>
+        <li>
+          <img src="/assets/img/hoodini/7-empty.jpg" alt="Burner 1 shown very hot with no pot on it and the message: turn off or put a pot on." width="1400" height="1050" loading="lazy">
+          <p>The pot is gone but the burner is still on, so it warns me.</p>
+        </li>
+      </ol>
+    </section>
+
+    <section class="wrap block" aria-labelledby="see-title">
+      <h2 id="see-title">What it sees</h2>
+      <div class="measure">
+        <p>The camera looks down at the whole stove. Each burner gets its own panel with its temperature and what is happening on it, so four pots can cook at once and each one has its own timer and its own warnings.</p>
+      </div>
+      <div class="pair">
+        <figure>
+          <img src="/assets/img/hoodini/camera.jpg" alt="Small camera module mounted on the underside of a kitchen hood." width="1400" height="788" loading="lazy">
+          <figcaption>The camera, mounted under the hood.</figcaption>
+        </figure>
+        <figure>
+          <img src="/assets/img/hoodini/four-burners.jpg" alt="Four burner panels in thermal colours, labelled heating, cooling, hot don't touch and about to boil." width="1400" height="991" loading="lazy">
+          <figcaption>All four burners at once, each with its own state.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="wrap block">
+      <div class="cta measure">
+        <h2>Building kitchen appliances or smart-home products?</h2>
+        <p>Hoodini is a working prototype, and I am open to talking with manufacturers about where it could go next. <a href="https://www.linkedin.com/in/piotr-furmanski/">Message me on LinkedIn</a> or <a href="mailto:pfurmanski.prv@protonmail.com">send an email</a>.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-foot">
+    <p>© 2026 Piotr Furmański. <a href="/">Back to the home page</a></p>
+  </footer>
+</body>
+</html>

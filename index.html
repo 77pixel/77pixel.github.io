@@ -3,59 +3,95 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Portfolio – Coming Soon</title>
-  <meta name="description" content="My portfolio is coming soon.">
-  <style>
-    :root {
-      color-scheme: light dark;
-      --bg: #f6f7f5;
-      --text: #1d2522;
-      --muted: #56625d;
-      --accent: #1f6f54;
-    }
-    @media (prefers-color-scheme: dark) {
-      :root {
-        --bg: #151a18;
-        --text: #eef2f0;
-        --muted: #a3b0aa;
-        --accent: #6fcba8;
-      }
-    }
-    * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      min-height: 100vh;
-      display: grid;
-      place-items: center;
-      padding: 24px;
-      background: var(--bg);
-      color: var(--text);
-      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-      line-height: 1.6;
-    }
-    main {
-      width: 100%;
-      max-width: 560px;
-      border-top: 4px solid var(--accent);
-      padding-top: 28px;
-    }
-    h1 {
-      margin: 0 0 12px;
-      font-size: clamp(2rem, 8vw, 3.25rem);
-      line-height: 1.1;
-    }
-    p {
-      margin: 0;
-      font-size: 1.125rem;
-      color: var(--muted);
-    }
-  </style>
+  <title>Piotr Furmański – Python and AI engineer</title>
+  <meta name="description" content="Piotr Furmański, Python and AI engineer from Warsaw. Systems built end to end, from hand-etched circuit boards to on-device AI.">
+  <meta property="og:title" content="Piotr Furmański – Python and AI engineer">
+  <meta property="og:description" content="Systems built end to end, from hand-etched circuit boards to on-device AI.">
+  <meta property="og:image" content="https://77pixel.github.io/assets/img/hoodini/poster.jpg">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/style.css">
 </head>
 <body>
-  <main>
-    <h1>My portfolio is coming soon</h1>
-    <p>I'm still working on this page. Please check back later to see my projects.</p>
+  <a class="skip" href="#content">Skip to content</a>
+
+  <header class="site-head">
+    <a class="home" href="/">Piotr Furmański</a>
+    <nav aria-label="Main">
+      <a href="/hoodini/">Hoodini</a>
+      <a href="/electronics/">Electronics 2007–2010</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <main id="content">
+    <section class="wrap intro">
+      <h1>Piotr<br>Furmański</h1>
+      <p class="lede">Python and AI engineer in Warsaw. I build systems that have to work in the real world, from circuit boards I etched by hand to AI that runs on a device under a kitchen hood.</p>
+    </section>
+
+    <section class="wrap heatline" aria-labelledby="heat-title">
+      <h2 id="heat-title">Nineteen years of building things</h2>
+      <ol class="heat">
+        <li style="--x:0%"><b>2007</b>First circuit board, etched in one evening</li>
+        <li style="--x:15.8%"><b>2010</b>Web server on an 8‑bit microcontroller</li>
+        <li style="--x:42.1%"><b>2015</b>FDA‑cleared imaging software, deployed in clinics</li>
+        <li style="--x:63.2%"><b>2019</b>Medical imaging and device integration</li>
+        <li style="--x:78.9%"><b>2022</b>Own consultancy: ECG integration, LLM tools</li>
+        <li style="--x:89.5%"><b>2024</b>Trading platform backend, high availability</li>
+        <li style="--x:100%"><b>2026</b>Hoodini prototype</li>
+      </ol>
+    </section>
+
+    <section class="wrap projects" aria-labelledby="projects-title">
+      <h2 class="section-title" id="projects-title">Projects</h2>
+
+      <article class="project">
+        <a class="project-img" href="/hoodini/" tabindex="-1" aria-hidden="true">
+          <img src="/assets/img/hoodini/four-burners.jpg" alt="" width="1400" height="991">
+        </a>
+        <div>
+          <h3><a href="/hoodini/">Hoodini</a></h3>
+          <p class="sub">A cooking assistant that watches the stove, 2026</p>
+          <p>A small thermal camera under the hood sees every burner and pot. Hoodini walks you through a recipe, spots the boil, runs the timers and warns you about a burner left on with nothing on it. Everything runs on the device.</p>
+          <a class="more" href="/hoodini/">See how it cooks spaghetti</a>
+        </div>
+      </article>
+
+      <article class="project">
+        <a class="project-img" href="/electronics/" tabindex="-1" aria-hidden="true">
+          <img src="/assets/img/electronics/lighter.jpg" alt="" width="1100" height="825">
+        </a>
+        <div>
+          <h3><a href="/electronics/">Electronics, 2007–2010</a></h3>
+          <p class="sub">Microcontroller projects built after hours</p>
+          <p>Three years of evenings and early mornings: a clock wired on cardboard, home-etched boards, a weather station smaller than a lighter, and a web server running on an 8‑bit chip. Dated from the camera’s own timestamps.</p>
+          <a class="more" href="/electronics/">Browse the log</a>
+        </div>
+      </article>
+    </section>
+
+    <section class="wrap about" aria-labelledby="about-title">
+      <div class="measure">
+        <h2 class="section-title" id="about-title">About</h2>
+        <p>I have spent 16 years building and deploying software directly with the people who use it: clinics, a medical R&amp;D company, a road contractor and a trading platform. What I do best is take a messy real-world problem, connect to whatever the client already runs, from legacy databases to medical devices, and stay until it works in production.</p>
+        <p>Along the way I connected ECG devices in clinics to patient records, built an LLM assistant that answers staff questions without patient data leaving the building, and was the only specialist in Poland deploying an FDA‑cleared imaging product. Most recently I designed and built a high-availability trading backend in Python.</p>
+        <p>I am looking for my next role as a lead or principal AI engineer.</p>
+      </div>
+    </section>
+
+    <section class="wrap contact" id="contact" aria-labelledby="contact-title">
+      <h2 class="section-title" id="contact-title">Contact</h2>
+      <ul>
+        <li><span>LinkedIn</span><a href="https://www.linkedin.com/in/piotr-furmanski/">piotr-furmanski</a></li>
+        <li><span>GitHub</span><a href="https://github.com/77pixel">77pixel</a></li>
+        <li><span>Email</span><a href="mailto:pfurmanski.prv@protonmail.com">pfurmanski.prv@protonmail.com</a></li>
+      </ul>
+    </section>
   </main>
+
+  <footer class="site-foot">
+    <p>© 2026 Piotr Furmański.</p>
+  </footer>
 </body>
 </html>
- 

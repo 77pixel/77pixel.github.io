@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Electronics, 2007–2010 – Piotr Furmański</title>
+  <meta name="description" content="Microcontroller projects built after hours between 2007 and 2010: home-etched circuit boards, weather stations, a colour display driver in assembly and a web server on an 8-bit chip.">
+  <meta property="og:title" content="Electronics, 2007–2010">
+  <meta property="og:description" content="From a clock wired on cardboard to a web server on an 8-bit microcontroller.">
+  <meta property="og:image" content="https://77pixel.github.io/assets/img/electronics/lighter.jpg">
+  <meta property="og:type" content="article">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/style.css">
+</head>
+<body>
+  <a class="skip" href="#content">Skip to content</a>
+
+  <header class="site-head">
+    <a class="home" href="/">Piotr Furmański</a>
+    <nav aria-label="Main">
+      <a href="/hoodini/">Hoodini</a>
+      <a href="/electronics/" aria-current="page">Electronics 2007–2010</a>
+      <a href="/#contact">Contact</a>
+    </nav>
+  </header>
+
+  <main id="content">
+    <header class="wrap page-head">
+      <h1>Electronics, 2007–2010</h1>
+      <p class="lede">Evenings and early mornings, from a clock wired on cardboard to a web server running on an 8‑bit chip.</p>
+      <p class="note measure">Every date here comes from the timestamp my phone camera saved with each photo, from file dates in my archives or from my posts on the elektroda.pl forum, where I wrote as pixel7. The languages changed along the way: BASCOM first, AVR assembly from 2008, C from November 2009.</p>
+    </header>
+
+    <div class="wrap">
+      <ol class="log">
+        <li>
+          <time datetime="2007-07-03">3 Jul 2007</time>
+          <div>
+            <div class="text">
+              <h2>Water cooling for a PC, from scratch</h2>
+              <p>A reservoir with a pump, a car heater core as the radiator, and water blocks I made for the processor, the graphics card and even the hard drive. The blocks are still in a drawer.</p>
+            </div>
+            <div class="gallery">
+              <figure><img src="/assets/img/electronics/wc_uv.jpg" alt="Inside of a PC case lit with UV light, showing a water cooling loop with tubes and a reservoir." width="1100" height="825" loading="lazy"></figure>
+              <figure class="tall"><img src="/assets/img/electronics/bloki.jpg" alt="Two home-made aluminium water blocks." width="508" height="1100" loading="lazy"><figcaption>Two of the blocks, photographed today.</figcaption></figure>
+            </div>
+          </div>
+        </li>
+
+        <li>
+          <time datetime="2007-07-05">5 Jul 2007</time>
+          <div>
+            <div class="text">
+              <h2>A clock on a piece of cardboard</h2>
+              <p>An ATtiny2313, four 14‑segment displays, a real-time clock with a battery, a buzzer and an infrared remote receiver. Underneath, more than thirty coloured wires connected point to point.</p>
+            </div>
+            <div class="gallery">
+              <figure class="tall"><img src="/assets/img/electronics/tek_top.jpg" alt="Clock built on cardboard showing 07:01 on red segment displays." width="825" height="1100" loading="lazy"></figure>
+              <figure class="tall"><img src="/assets/img/electronics/tek_wires.jpg" alt="Underside of the cardboard clock with dozens of coloured wires." width="825" height="1100" loading="lazy"></figure>
+            </div>
+          </div>
+        </li>
+
+        <li>
+          <time datetime="2007-07-10">10 Jul 2007</time>
+          <div>
+            <div class="text">
+              <h2>My first circuit board, in one evening</h2>
+              <p>The same clock, moved from cardboard to a board I etched myself. The photos record the evening:</p>
+              <ul class="evening">
+                <li><b>18:25</b> Toner pattern transferred onto copper with an iron</li>
+                <li><b>18:46</b> Etching</li>
+                <li><b>19:29</b> Drilled</li>
+                <li><b>21:45</b> Soldered, with the clock module stacked on top</li>
+              </ul>
+            </div>
+            <div class="gallery">
+              <figure><img src="/assets/img/electronics/toner.jpg" alt="Toner pattern of a circuit on copper-clad board." width="1100" height="825" loading="lazy"></figure>
+              <figure><img src="/assets/img/electronics/bath.jpg" alt="Two boards etching in a plastic food container." width="1100" height="825" loading="lazy"></figure>
+              <figure><img src="/assets/img/electronics/etched.jpg" alt="Etched board with clean copper traces." width="1100" height="825" loading="lazy"></figure>
+              <figure><img src="/assets/img/electronics/assembled.jpg" alt="Finished board with an ATtiny2313 and a small clock module." width="1100" height="825" loading="lazy"></figure>
+            </div>
+          </div>
+        </li>
+
+        <li>
+          <time datetime="2007-08">Aug 2007</time>
+          <div>
+            <div class="text">
+              <h2>A three-channel 230 V dimmer</h2>
+              <p>Optotriacs, a transformer, a fuse and zero-crossing detection. An interrupt catches the zero of the mains, a timer counts the delay from a table and fires the triac. Eight months after my first kit: mains voltage, real-time interrupts and galvanic isolation.</p>
+            </div>
+            <div class="gallery">
+              <figure><img src="/assets/img/electronics/dimmer.jpg" alt="Dimmer board with a transformer, capacitors and optotriacs." width="1100" height="825" loading="lazy"></figure>
+            </div>
+          </div>
+        </li>
+
+        <li>
+          <time datetime="2007-10-01">1 Oct 2007</time>
+          <div>
+            <div class="text">
+              <h2>Mini weather station, build 1.0.0</h2>
+              <p>A bamboo box with a neatly cut window, a 2×16 LCD, an SHT11 humidity sensor and a pressure sensor. The start screen says “Created by: PF”, with a build number. Photographed at 06:24, before work.</p>
+            </div>
+            <div class="gallery">
+              <figure><img src="/assets/img/electronics/meteo_pf.jpg" alt="Bamboo box with a green LCD reading Created by PF, build 1.0.0." width="1100" height="825" loading="lazy"></figure>
+              <figure><img src="/assets/img/electronics/meteo_in.jpg" alt="Inside of the bamboo box with the board and wiring." width="1100" height="825" loading="lazy"></figure>
+            </div>
+          </div>
+        </li>
+
+        <li>
+          <time datetime="2007-11">Nov–Dec 2007</time>
+          <div>
+            <div class="text">
+              <h2>A colour screen from a Siemens phone</h2>
+              <p>The S65 display on a test board with an ATmega16: a big clock in my own font, three temperatures in colour, a 12‑hour chart, a calendar and humidity. One photo from 25 November keeps a bug: the calendar puts the first of the month on the wrong weekday.</p>
+            </div>
+            <div class="gallery">
+              <figure><img src="/assets/img/electronics/testboard.jpg" alt="Home-made test board with a microcontroller, serial port and colour display." width="1100" height="825" loading="lazy"></figure>
+              <figure><img src="/assets/img/electronics/graph.jpg" alt="Colour display with the time, temperatures and a 12-hour chart." width="1100" height="825" loading="lazy"></figure>
+              <figure><img src="/assets/img/electronics/cal.jpg" alt="Colour display with the time 22:02 and a month calendar." width="1100" height="825" loading="lazy"></figure>
+              <figure><img src="/assets/img/electronics/wilg.jpg" alt="Colour display with the time, temperature, humidity and a chart." width="1100" height="825" loading="lazy"></figure>
+            </div>
+          </div>
+        </li>
+
+        <li>
+          <time datetime="2008-01-11">11 Jan 2008</time>
+          <div>
+            <div class="text">
+              <h2>The same station, smaller than a lighter</h2>
+              <p>A sandwich of two boards of my own under the display, with an ATmega32 in a surface-mount package.</p>
+            </div>
+            <div class="gallery">
+              <figure><img src="/assets/img/electronics/lighter.jpg" alt="Tiny weather station showing 06:50 and 24.0 °C next to a lighter for scale." width="1100" height="825" loading="lazy"></figure>
+              <figure><img src="/assets/img/electronics/stack.jpg" alt="Side view of the stacked boards under the display." width="1100" height="825" loading="lazy"></figure>
+            </div>
+          </div>
+        </li>
+
+        <li>
+          <time datetime="2008-02">Feb 2008</time>
+          <div>
+            <div class="text">
+              <h2>Soldering under a magnifier</h2>
+              <p>Hair-thin wires to a sensor a few millimetres wide, and a TQFP‑44 adapter made with the toner method, with pins 0.8 mm apart. In spring I published the full weather station with its code on the forum: a 16‑bit ADS1100 converter, an MPX4250 pressure sensor, SHT11, DS18B20 and a voltage doubler for the backlight.</p>
+            </div>
+            <div class="gallery">
+              <figure><img src="/assets/img/electronics/macro.jpg" alt="Macro photo of thin wires soldered to the pads of a tiny sensor." width="1100" height="825" loading="lazy"></figure>
+              <figure><img src="/assets/img/electronics/tqfp.jpg" alt="Home-etched adapter board with a TQFP-44 microcontroller and fine traces." width="1100" height="825" loading="lazy"></figure>
+            </div>
+          </div>
+        </li>
+
+        <li>
+          <time datetime="2008">2008</time>
+          <div class="text">
+            <h2>Assembly, a programmer and a sonar</h2>
+            <p>The S65 backlight rewired from series to parallel so it runs from a single Li‑Po cell at 11 mA instead of 50 mA. A USBasp programmer of my own, the size of a pen drive. An ultrasonic sonar designed in EAGLE in four versions. In December I started a display driver for the S65 written in AVR assembly, later rewritten to use hardware SPI.</p>
+          </div>
+        </li>
+
+        <li>
+          <time datetime="2009-05">May–Jun 2009</time>
+          <div>
+            <div class="text">
+              <h2>An LED matrix clock that still keeps time</h2>
+              <p>An ATmega32 driving LED matrices through 74HC595 shift registers. It has been running ever since, more than seventeen years now.</p>
+            </div>
+            <div class="gallery">
+              <figure class="wide"><img src="/assets/img/electronics/ledpanel.jpg" alt="Long LED matrix panel." width="1100" height="508" loading="lazy"><figcaption>A spare panel from the same batch, kept for repairs.</figcaption></figure>
+            </div>
+          </div>
+        </li>
+
+        <li>
+          <time datetime="2010-02">2009–2010</time>
+          <div class="text">
+            <h2>A web server on an 8‑bit microcontroller</h2>
+            <p>An ATmega128 with an RTL8019AS Ethernet chip and an SD card, on a board I designed in three versions in four days. Starting from published BASCOM code for the RTL8019, I rewrote ARP and ICMP (ping in about 2 ms) and added a login form, pages served from the SD card, NTP time and temperature charts drawn as BMP images on the chip itself. Every page had to fit in a single 1500‑byte network packet, so larger pages were assembled from small frames.</p>
+            <p>In the same months: Bluetooth with a BTM222 module and a Java ME app on a phone, RFM12B radio links, and in November 2009 my first program in C. In spring 2010 the weather station was rewritten in C.</p>
+          </div>
+        </li>
+      </ol>
+    </div>
+
+    <section class="wrap block">
+      <div class="measure">
+        <h2>After 2010</h2>
+        <p>From 2011 most of my time went to larger systems: ERP projects, C# and databases, and later medical software and AI. Microcontrollers stayed as a hobby and came back properly in 2016 with the ESP8266. Today that line runs straight to <a href="/hoodini/">Hoodini</a>.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-foot">
+    <p>Credits: these projects were built with BASCOM‑AVR by MCS Electronics, the S65 display library by Dirk Milewski (GPL) and RTL8019 Ethernet code published by Ben Zijlstra. The boards, enclosures, the assembly display driver and the changes to the network stack are my own.</p>
+    <p>© 2026 Piotr Furmański. <a href="/">Back to the home page</a></p>
+  </footer>
+</body>
+</html>
