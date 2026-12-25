@@ -524,3 +524,9 @@ figcaption {
 .work-intro { padding-block: 3rem 3rem; border-top: 1px solid var(--rule); }
 
 .code { font-family: var(--sans); font-size: .95rem; margin-top: .25rem; }
+
+/* comparison table */
+.compare { width: 100%; max-width: var(--measure); border-collapse: collapse; font-family: var(--sans); font-size: 1rem; margin: 1.25rem 0 1.5rem; }
+.compare th, .compare td { text-align: left; vertical-align: top; padding: .6rem 1rem .6rem 0; border-bottom: 1px solid var(--rule); }
+.compare thead th { font-weight: 700; }
+.compare tbody th { font-weight: 400; color: var(--muted); }

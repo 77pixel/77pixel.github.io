@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Luna, a meter that recognises appliances – Piotr Furmański</title>
+  <meta name="description" content="An electricity meter that tells which appliances are running, with a neural network of 1,480 parameters on an ESP32 and no cloud.">
+  <meta property="og:title" content="Luna, a meter that recognises appliances">
+  <meta property="og:description" content="An electricity meter that tells which appliances are running, with a neural network of 1,480 parameters on an ESP32 and no cloud.">
+  <meta property="og:image" content="https://77pixel.github.io/assets/img/home/luna.jpg">
+  <meta property="og:type" content="article">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/style.css">
+</head>
+<body>
+  <a class="skip" href="#content">Skip to content</a>
+
+  <header class="site-head">
+    <a class="home" href="/">Piotr Furmański</a>
+    <nav aria-label="Main">
+      <a href="/work/">Work</a>
+      <a href="/hoodini/">Hoodini</a>
+      <a href="/home/">Smart home</a>
+      <a href="/camera/">IP camera</a>
+      <a href="/electronics/">Electronics 2007–2010</a>
+      <a href="/#contact">Contact</a>
+    </nav>
+  </header>
+
+  <main id="content">
+    <header class="wrap page-head">
+      <h1>Luna</h1>
+      <p class="lede">An electricity meter that tells you which appliances are running. It has one measuring point, a very small neural network and no cloud.</p>
+    </header>
+
+    <section class="wrap split">
+      <div>
+        <p>The usual way to know what uses power is to put a sensor on every appliance. Luna needs only the main meter. Each appliance draws current in its own way, and a neural network learns to recognise that signature. The technique is called non‑intrusive load monitoring, or NILM.</p>
+        <p>I built it in 2022, from the board to the dashboard, and it is now part of <a href="/home/">my smart home</a>.</p>
+        <ul class="facts">
+          <li>The model takes 8 KB</li>
+          <li>An answer in under 400 ms, on the ESP32</li>
+          <li>82% accuracy on data the model had not seen</li>
+          <li>Nothing leaves the house</li>
+        </ul>
+      </div>
+      <figure><img src="/assets/img/home/luna.jpg" alt="Prototype board with a power module, a transformer, an analogue converter and an ESP32." width="577" height="563" loading="lazy"><figcaption>The meter: my own prototype board with an ESP32.</figcaption></figure>
+    </section>
+
+    <section class="wrap block" aria-labelledby="how">
+      <h2 id="how">How it works</h2>
+      <ol class="flow" aria-label="From the meter to the answer">
+        <li><b>Measure</b>Current transformers at the meter, read by an external converter</li>
+        <li><b>Collect</b>32 seconds of readings</li>
+        <li class="hot"><b>Recognise</b>A neural network on the ESP32</li>
+        <li><b>Show</b>Live and historical data in the app</li>
+      </ol>
+      <div class="measure" style="margin-top:1.5rem">
+        <p>I also made the training data myself: labelled recordings of real appliances in a real home. A newly trained model can be sent to the device over Wi‑Fi.</p>
+      </div>
+      <figure><img src="/assets/img/home/electricity.jpg" alt="Electricity panel with power, current and energy for three phases and a live chart." width="1400" height="671" loading="lazy"><figcaption>Live power on each phase, with the recognised devices one tap away.</figcaption></figure>
+    </section>
+
+    <section class="wrap block" aria-labelledby="small">
+      <h2 id="small">Making it 120 times smaller</h2>
+      <div class="measure">
+        <p>The first version ran on a Raspberry Pi. It worked, but a whole computer is a lot for one question. So I looked for the smallest network that could still answer it.</p>
+        <table class="compare">
+          <thead><tr><th></th><th scope="col">First version</th><th scope="col">On the chip</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Runs on</th><td>Raspberry Pi</td><td>ESP32</td></tr>
+            <tr><th scope="row">Network</th><td>Convolutional</td><td>Five small dense layers</td></tr>
+            <tr><th scope="row">Parameters</th><td>About 179,000</td><td>1,480</td></tr>
+            <tr><th scope="row">Looks at</th><td>500 seconds</td><td>32 seconds</td></tr>
+          </tbody>
+        </table>
+        <p>I tried an LSTM too, a network made for sequences. The plain dense network was more accurate here, and easier to run reliably on the chip.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-foot">
+    <p>© 2026 Piotr Furmański. <a href="/">Back to the home page</a></p>
+  </footer>
+</body>
+</html>
