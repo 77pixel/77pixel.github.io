@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>One app for the whole house – Piotr Furmański</title>
+  <meta name="description" content="A home platform I built from my own parts: an old boiler brought online, an electricity meter with on-device AI and a 3D model of the house with live readings.">
+  <meta property="og:title" content="One app for the whole house">
+  <meta property="og:description" content="A home platform I built from my own parts: an old boiler brought online, an electricity meter with on-device AI and a 3D model of the house with live readings.">
+  <meta property="og:image" content="https://77pixel.github.io/assets/img/home/house.jpg">
+  <meta property="og:type" content="article">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/style.css">
+</head>
+<body>
+  <a class="skip" href="#content">Skip to content</a>
+
+  <header class="site-head">
+    <a class="home" href="/">Piotr Furmański</a>
+    <nav aria-label="Main">
+      <a href="/work/">Work</a>
+      <a href="/hoodini/">Hoodini</a>
+      <a href="/home/" aria-current="page">Smart home</a>
+      <a href="/camera/">IP camera</a>
+      <a href="/electronics/">Electronics 2007–2010</a>
+      <a href="/#contact">Contact</a>
+    </nav>
+  </header>
+
+  <main id="content">
+    <header class="wrap page-head">
+      <h1>One app for the whole house</h1>
+      <p class="lede">Heating, electricity, climate, cameras and the TV, in one place. I built it for my own home, from my own parts.</p>
+    </header>
+
+    <section class="wrap block" aria-labelledby="start">
+      <div class="measure">
+        <h2 id="start">It started with one cheap chip</h2>
+        <p>Nine years ago it was a single Wi‑Fi microcontroller. Sensors, lights, the boiler and a meter joined over the years, and they do not speak the same language. The platform grew around one idea: whatever the device speaks, the rest of the house should see one simple interface.</p>
+      </div>
+      <figure><img src="/assets/img/home/climate.jpg" alt="Dashboard with outdoor and indoor temperature, power draw, boiler time and air quality, and charts for the last 24 hours." width="1400" height="497" loading="lazy"><figcaption>The overview: climate, power, boiler and air quality.</figcaption></figure>
+    </section>
+
+    <section class="wrap block" aria-labelledby="boiler">
+      <h2 id="boiler">An old boiler, brought online</h2>
+      <div class="measure">
+        <p>The heating is run by a Buderus Logamatic 2107, a controller that is decades old. It has a spare slot for an optional module from the manufacturer. I made my own module for that slot, with an ESP32 that speaks the controller’s KM271 protocol and passes the data on over Wi‑Fi.</p>
+        <p>The original controller still does its job. I only gave it a voice.</p>
+      </div>
+      <div class="pair">
+        <figure><img src="/assets/img/home/boiler.jpg" alt="Wiring inside the boiler controller, with a small black board fitted on the right." width="1200" height="675" loading="lazy"><figcaption>The controller, with my module in the spare slot on the right.</figcaption></figure>
+        <figure><img src="/assets/img/home/module.jpg" alt="Close-up of the ESP32 board in the expansion slot." width="900" height="959" loading="lazy"><figcaption>The module: an ESP32 between an old protocol and Wi‑Fi.</figcaption></figure>
+      </div>
+      <div class="measure">
+        <p>Now I can change the temperature from the app, and see how long the boiler ran, how much gas it used and what the next bill will probably be.</p>
+      </div>
+      <figure><img src="/assets/img/home/heating.jpg" alt="Heating panel with boiler temperatures, operating mode, setpoints and a forecast of the gas bill." width="1400" height="770" loading="lazy"><figcaption>The heating panel, with a forecast of the gas bill.</figcaption></figure>
+    </section>
+
+    <section class="wrap block" aria-labelledby="luna">
+      <h2 id="luna">Luna, a meter that recognises appliances</h2>
+      <div class="split" style="padding-bottom:1.5rem">
+        <div>
+          <p>Luna measures all three phases and works out what is switched on: the kettle, the fridge, the TV or the water pump. A small neural network does this on the ESP32 itself, so nothing has to leave the house.</p>
+          <p>The first version ran on a Raspberry Pi. In 2022 I made the model small enough to fit on the microcontroller.</p>
+        </div>
+        <figure><img src="/assets/img/home/luna.jpg" alt="Prototype board with a power module, a transformer, an analogue converter and an ESP32." width="577" height="563" loading="lazy"><figcaption>The meter: my own prototype board with an ESP32.</figcaption></figure>
+      </div>
+      <figure><img src="/assets/img/home/electricity.jpg" alt="Electricity panel with power, current and energy for three phases and a live chart." width="1400" height="671" loading="lazy"><figcaption>Live power on each phase, with the recognised devices one tap away.</figcaption></figure>
+    </section>
+
+    <section class="wrap block" aria-labelledby="model">
+      <h2 id="model">The house in 3D</h2>
+      <div class="measure">
+        <p>The model is built in Three.js. You can take off the roof, separate the floors and see live temperatures where the sensors are. Several people can walk around in it together.</p>
+      </div>
+      <figure><img src="/assets/img/home/house.jpg" alt="3D model of a house with its floors separated and temperature labels on the living room and outside." width="1100" height="819" loading="lazy"><figcaption>Floors separated, with live readings in place.</figcaption></figure>
+    </section>
+
+    <section class="wrap block" aria-labelledby="more">
+      <div class="measure">
+        <h2 id="more">One remote for everything else</h2>
+        <p>The same app controls the amplifier, the TV, the media player and the Zigbee devices. The cameras are part of it too, and their video is analysed at home. One of them has its own story: <a href="/camera/">a camera without its cloud</a>.</p>
+        <p class="note">Built with Python, ESP32 and ESP8266, Three.js and WebSocket.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-foot">
+    <p>© 2026 Piotr Furmański. <a href="/">Back to the home page</a></p>
+  </footer>
+</body>
+</html>
