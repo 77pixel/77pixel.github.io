@@ -55,8 +55,12 @@
         <li class="hot"><b>Recognise</b>A neural network on the ESP32</li>
         <li><b>Show</b>Live and historical data in the app</li>
       </ol>
-      <div class="measure" style="margin-top:1.5rem">
-        <p>I also made the training data myself: labelled recordings of real appliances in a real home. A newly trained model can be sent to the device over Wi‑Fi.</p>
+      <div class="split" style="margin-top:2rem;padding-bottom:2rem">
+        <div>
+          <p>For each phase, the network gives every appliance it knows a percentage: how well the current matches that appliance. At this moment the strongest match on phase 1 was the fridge, followed by the TV and a laptop. The kettle got only 1%.</p>
+          <p>I also made the training data myself: labelled recordings of real appliances in a real home. A newly trained model can be sent to the device over Wi‑Fi.</p>
+        </div>
+        <figure><img src="/assets/img/home/luna-devices.png" alt="Phase 1 at 448 watts with recognised devices: fridge 48%, TV 25%, laptop 22%, kettle 1%, water pump 0%, none 1%." width="425" height="626" loading="lazy"><figcaption>Phase 1, live: 448 W and the recognised devices.</figcaption></figure>
       </div>
       <figure><img src="/assets/img/home/electricity.jpg" alt="Electricity panel with power, current and energy for three phases and a live chart." width="1400" height="671" loading="lazy"><figcaption>Live power on each phase, with the recognised devices one tap away.</figcaption></figure>
     </section>
