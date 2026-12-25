@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>A cheap IP camera, without the cloud – Piotr Furmański</title>
+  <meta name="description" content="How I made a 75 PLN Wi-Fi camera work without its cloud service, by reading its network traffic and without changing its firmware.">
+  <meta property="og:title" content="A cheap IP camera, without the cloud">
+  <meta property="og:description" content="Reading the traffic of a 75 PLN camera, and keeping its video at home.">
+  <meta property="og:image" content="https://77pixel.github.io/assets/img/camera/camera.jpg">
+  <meta property="og:type" content="article">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/style.css">
+</head>
+<body>
+  <a class="skip" href="#content">Skip to content</a>
+
+  <header class="site-head">
+    <a class="home" href="/">Piotr Furmański</a>
+    <nav aria-label="Main">
+      <a href="/work/">Work</a>
+      <a href="/hoodini/">Hoodini</a>
+      <a href="/camera/" aria-current="page">IP camera</a>
+      <a href="/electronics/">Electronics 2007–2010</a>
+      <a href="/#contact">Contact</a>
+    </nav>
+  </header>
+
+  <main id="content">
+    <header class="wrap page-head">
+      <h1>A camera without its cloud</h1>
+      <p class="lede">I bought a Wi‑Fi camera for 75 PLN. To watch it from outside my home, its video had to go through a server in China. I wanted the camera, not the server.</p>
+    </header>
+
+    <section class="wrap block" aria-labelledby="problem">
+      <div class="measure">
+        <h2 id="problem">The problem</h2>
+        <p>A cheap smart camera is a small computer. Once it joins the home network, it can send data out, and you cannot see what it sends. This one worked only with the maker’s phone app, and I found no documentation for any other way to use it.</p>
+        <p>I set myself one rule: no changes to the firmware. I would only use what the camera already offered.</p>
+      </div>
+      <div class="gallery">
+        <figure class="tall"><img src="/assets/img/camera/camera.jpg" alt="White outdoor Wi-Fi camera with an antenna and a ring of LEDs, next to its power supply." width="796" height="1200" loading="lazy"><figcaption>The camera: 1080p, two motors, night vision.</figcaption></figure>
+        <figure class="tall"><img src="/assets/img/camera/opened.jpg" alt="The camera opened, with a stepper motor in each half and wires between them." width="900" height="1200" loading="lazy"><figcaption>Four screws, and it is open. Each half has its own motor.</figcaption></figure>
+        <figure class="tall"><img src="/assets/img/camera/wifi.jpg" alt="Small green Wi-Fi module on the black main board." width="900" height="1200" loading="lazy"><figcaption>The Wi‑Fi module on the main board.</figcaption></figure>
+        <figure class="tall"><img src="/assets/img/camera/driver.jpg" alt="Motor driver chip on the main board, surrounded by coloured wires." width="900" height="876" loading="lazy"><figcaption>The chip that drives both motors.</figcaption></figure>
+      </div>
+    </section>
+
+    <section class="wrap block" aria-labelledby="how">
+      <h2 id="how">How I worked it out</h2>
+      <ol class="flow" aria-label="Steps of the investigation">
+        <li><b>Look</b>A port scan showed a video service, but no common address worked</li>
+        <li><b>Listen</b>Through the cloud, all traffic was encrypted</li>
+        <li class="hot"><b>Change the question</b>I connected the phone straight to the camera and could read the traffic</li>
+        <li><b>Use it</b>Video and motor control from my own Python code</li>
+      </ol>
+      <div class="measure" style="margin-top:1.5rem">
+        <p>The third step was the key. The camera can also work as its own hotspot, with no internet at all. In that mode the app and the camera talk directly, in a standard video protocol (RTSP). The recorded packets showed me the stream address and the commands that move the camera.</p>
+        <p>One detail I liked: the motors do not report their position. The camera makes a full turn when it starts, then counts steps, so my code had to count them too.</p>
+      </div>
+    </section>
+
+    <section class="wrap block" aria-labelledby="result">
+      <h2 id="result">The result</h2>
+      <ol class="flow" aria-label="The camera without its cloud">
+        <li><b>Camera</b>Blocked from the internet on the router</li>
+        <li class="hot"><b>Raspberry Pi at home</b>AI detects movement, people and cars</li>
+        <li><b>My own page</b>Live view and recordings</li>
+      </ol>
+      <div class="measure" style="margin-top:1.5rem">
+        <p>The maker’s app showed the camera as offline. For me it kept working, and the video stayed at home.</p>
+      </div>
+    </section>
+
+    <section class="wrap block" aria-labelledby="lesson">
+      <div class="measure">
+        <h2 id="lesson">Before you connect a cheap smart device</h2>
+        <ul class="facts">
+          <li>Find out where its data goes, and whether it works without the cloud</li>
+          <li>Put it on a separate network, away from your computers</li>
+          <li>Block its internet access if it does not need it</li>
+          <li>Think twice about where you point a camera</li>
+        </ul>
+        <p style="margin-top:1.5rem">I described the project on elektroda.pl, a Polish electronics forum, in February 2024. The topic has been viewed more than 12,000 times.</p>
+        <p class="note">This was my own device on my own network. I leave out the brand, addresses and commands on purpose.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-foot">
+    <p>© 2026 Piotr Furmański. <a href="/">Back to the home page</a></p>
+  </footer>
+</body>
+</html>
